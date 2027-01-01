@@ -1,0 +1,367 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --text: #1d1d1f;
+  --dim: #6e6e73;
+  --faint: #86868b;
+  --border: rgba(0, 0, 0, 0.08);
+  --hairline: rgba(0, 0, 0, 0.06);
+  --accent: #c15f3c;
+  --accent-soft: rgba(193, 95, 60, 0.1);
+  --on-accent: #ffffff;
+  --ink: #1d1d1f;
+  --on-ink: #f5f5f7;
+  --glass: rgba(251, 251, 253, 0.96);
+  --seg: rgba(120, 120, 128, 0.12);
+  --seg-thumb: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 28px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 36px rgba(0,0,0,0.12);
+  --radius: 20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Apple iOS spring approximation: tab switches, pane entrances,
+     pressed feedback and expand/collapse all share this curve. */
+  --spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-2: #232326;
+    --text: #f5f5f7;
+    --dim: #a1a1a6;
+    --faint: #86868b;
+    --border: rgba(255, 255, 255, 0.1);
+    --hairline: rgba(255, 255, 255, 0.07);
+    --accent: #e08a63;
+    --accent-soft: rgba(224, 138, 99, 0.14);
+    --on-accent: #1d120b;
+    --ink: #f5f5f7;
+    --on-ink: #1d1d1f;
+    --glass: rgba(22, 22, 24, 0.95);
+    --seg: rgba(255, 255, 255, 0.08);
+    --seg-thumb: #3a3a3c;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md: 0 8px 28px rgba(0,0,0,0.45);
+    --shadow-lg: 0 12px 36px rgba(0,0,0,0.55);
+  }
+}
+
+@layer base {
+  /* 44px minimum tap target for every control (iOS HIG): small
+     text buttons used to be ~30px tall and hard to hit. */
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+  html {
+    /* momentum scrolling is native on iOS; do not trap overscroll
+       here — in the host webview that reads as scroll sticking */
+    -webkit-overflow-scrolling: touch;
+  }
+  body {
+    letter-spacing: -0.01em;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--accent-soft); }
+  /* No tap-highlight anywhere: the default iOS grey rectangle over
+     the tapped element's box was the "阴影" user kept seeing on tap. */
+  * { -webkit-tap-highlight-color: transparent; }
+  button { touch-action: manipulation; }
+  [data-whale], .whale-stage {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    outline: none;
+  }
+  [data-whale]:focus-visible { outline: none; }
+}
+
+.display {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  letter-spacing: -0.022em;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.45s var(--spring), box-shadow 0.45s var(--spring);
+}
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+}
+.glass {
+  background: var(--glass);
+  /* No backdrop-filter at all: the fixed tab bar sits over scrolling
+     content, and even an 8px blur forces iOS webviews to re-blur
+     the backdrop every scroll frame — a direct cause of 打开划不动.
+     The near-opaque fill keeps the same look for free. */
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+}
+/* No content-visibility: rows popping in/out of layout during
+   scroll read as 花屏, and the lists here are capped anyway. */
+.hero-glow {
+  background: radial-gradient(560px 320px at 85% -60px, var(--accent-soft), transparent 65%);
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rise-spring {
+  from { opacity: 0; transform: translateY(8px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.rise { animation: rise-spring 0.42s var(--spring) backwards; }
+/* Card/list entrances: first paint only. Once .enter-done lands on
+   <html> (~1.6s in), these never animate again — tab switches,
+   filter changes and data landings swap content in place. */
+.rise-enter { animation: rise-in 0.55s var(--ease) both; }
+.enter-done .rise-enter { animation: none; }
+
+/* visible by default; the entrance plays when it nears the viewport,
+   so controls are never hidden behind a not-yet-triggered reveal */
+.reveal.is-in { animation: rise-in 0.55s var(--ease) both; }
+.enter-done .reveal.is-in { animation: none; }
+
+.chev { transition: transform 0.45s var(--spring); }
+.chev.open { transform: rotate(180deg); }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.78); }
+}
+.pulse-dot { animation: pulse-dot 3.2s var(--ease) infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.9s linear infinite; }
+
+.seg-thumb { transition: transform 0.45s var(--spring); }
+.press {
+  transition: transform 0.38s var(--spring), opacity 0.25s var(--spring),
+    background-color 0.35s var(--spring), color 0.35s var(--spring);
+}
+/* Pressed: slight scale only, no opacity dip — dimming a whole
+   card read as a grey flash. */
+.press:active { transform: scale(0.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .rise-enter, .pulse-dot, .spin, .reveal.is-in { animation: none; }
+  .chev, .seg-thumb, .card, .press, .tab-pill, .tab-btn svg { transition: none; }
+  .tab-pane > *, .detail-enter { animation: none; }
+}
+
+/* ---- Tab / detail entrances (iOS spring) ----
+   Panes stay mounted (keep-alive); toggling `hidden` removes and
+   re-adds the boxes, which restarts these animations on every
+   switch. fill backwards only: after the entrance no transform is
+   retained, so fixed children (confirm dialogs) and scroll layout
+   are never trapped in a transformed ancestor. Stagger is capped:
+   420ms + 150ms max delay. The class is only added after the first
+   switch, so the homepage first-paint entrance is unchanged. */
+@keyframes pane-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.tab-pane > * { animation: pane-in 0.42s var(--spring) backwards; }
+.tab-pane > *:nth-child(2) { animation-delay: 30ms; }
+.tab-pane > *:nth-child(3) { animation-delay: 60ms; }
+.tab-pane > *:nth-child(4) { animation-delay: 90ms; }
+.tab-pane > *:nth-child(5) { animation-delay: 120ms; }
+.tab-pane > *:nth-child(n + 6) { animation-delay: 150ms; }
+.detail-enter { animation: pane-in 0.42s var(--spring) backwards; }
+
+/* Bottom tab bar: one selected capsule slides between tabs. */
+.tab-pill { transition: transform 0.45s var(--spring); will-change: transform; }
+.tab-btn svg { transition: transform 0.45s var(--spring); }
+.tab-btn[aria-pressed="true"] svg { transform: scale(1.08); }
+
+/* ---- No boxes: focus / pressed states ----
+   The orange outline and the grey pressed rectangle are removed at
+   the source, not painted transparent over: no outline is drawn
+   anywhere, the SDK base [role=button]:active grey gradient is
+   switched off, and tap highlight is off globally. Feedback is
+   still there, iOS-style: fields deepen their border neutrally
+   with a faint achromatic shadow, buttons get a neutral halo for
+   keyboard focus, and .press scales slightly (above). No orange
+   frame anywhere in focus/pressed states. */
+:focus, :focus-visible { outline: none !important; }
+label:focus-within { outline: none !important; box-shadow: none !important; }
+button:active, [role="button"]:active, a:active, summary:active, label:active {
+  background-image: none !important;
+}
+button:focus-visible, [role="button"]:focus-visible,
+a:focus-visible, summary:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 10%, transparent), var(--shadow-sm);
+}
+input[type="range"]:focus-visible { box-shadow: none; }
+
+/* Unified field language for every input / textarea / select. */
+.field {
+  border: 1px solid var(--border);
+  outline: none;
+  transition: border-color 0.35s var(--spring),
+    box-shadow 0.35s var(--spring), background-color 0.35s var(--spring);
+}
+.field:focus {
+  border-color: color-mix(in srgb, var(--text) 30%, transparent);
+  background-color: var(--surface);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.12);
+}
+.field::placeholder { color: var(--faint); }
+
+/* 大肥鱼：用户提供的原图（仓库内为占位图）（assets/whale-girl.png），舞台 + 互动动画 */
+.whale-stage {
+  background:
+    radial-gradient(480px 260px at 50% -70px, rgba(168,212,248,0.55), transparent 70%),
+    radial-gradient(340px 200px at 88% 112%, rgba(125,184,240,0.35), transparent 70%),
+    linear-gradient(180deg, #eef6ff 0%, #e2efff 55%, #d6e9fd 100%);
+  border: 1px solid rgba(125,184,240,0.35);
+  box-shadow: 0 10px 28px rgba(47,111,208,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .whale-stage {
+    background:
+      radial-gradient(480px 260px at 50% -70px, rgba(74,144,217,0.34), transparent 70%),
+      radial-gradient(340px 200px at 88% 112%, rgba(47,111,208,0.28), transparent 70%),
+      linear-gradient(180deg, #16283f 0%, #122136 55%, #0e1b2e 100%);
+    border-color: rgba(125,184,240,0.22);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+}
+@keyframes whale-float {
+  0%, 100% { transform: translateY(0) rotate(-0.7deg) scale(1); }
+  50% { transform: translateY(-9px) rotate(0.7deg) scale(1.012); }
+}
+.whale-float { animation: whale-float 4.2s var(--ease) infinite; transform-origin: 50% 88%; }
+.whale-float-slow { animation-duration: 6.4s; }
+@keyframes whale-heart-kf {
+  0% { opacity: 0; transform: translateY(10px) scale(0.5) rotate(-8deg); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-92px) scale(1.12) rotate(10deg); }
+}
+.whale-heart { animation: whale-heart-kf 1.5s var(--ease) both; }
+@keyframes whale-bubble-pop-kf {
+  0% { opacity: 0; transform: translateY(12px) scale(0.6); }
+  25% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateY(-104px) scale(1.18) rotate(9deg); }
+}
+.whale-bubble-pop { animation: whale-bubble-pop-kf 1.5s var(--ease) both; }
+@keyframes whale-feed-fish-kf {
+  0% { opacity: 0; transform: translate(-50%, 34px) scale(0.7) rotate(-14deg); }
+  38% { opacity: 1; transform: translate(-50%, -6px) scale(1) rotate(4deg); }
+  72% { opacity: 1; transform: translate(-50%, -14px) scale(0.92) rotate(-4deg); }
+  100% { opacity: 0; transform: translate(-50%, -20px) scale(0.55) rotate(0deg); }
+}
+.whale-feed-fish { animation: whale-feed-fish-kf 1.35s var(--ease) both; }
+@keyframes whale-zzz-kf {
+  0%, 100% { opacity: 0.4; transform: translateY(0) rotate(-4deg); }
+  50% { opacity: 1; transform: translateY(-5px) rotate(3deg); }
+}
+.whale-zzz { animation: whale-zzz-kf 3s var(--ease) infinite; }
+@keyframes whale-sparkle-kf {
+  0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(24deg); }
+}
+.whale-sparkle { animation: whale-sparkle-kf 2.2s var(--ease) infinite; }
+@keyframes whale-ambient-kf {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  18% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(-300px) scale(1.15); }
+}
+.whale-ambient {
+  position: absolute; bottom: 6%; width: 11px; height: 11px; border-radius: 9999px;
+  border: 1.5px solid rgba(125,184,240,0.65); background: rgba(255,255,255,0.28);
+  pointer-events: none; animation: whale-ambient-kf 13s linear infinite;
+}
+/* Stage off-screen: stop the infinite ambient animations entirely
+   (toggled from the pet stage IntersectionObserver). */
+.whale-paused .whale-ambient { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .whale-float, .whale-heart, .whale-bubble-pop,
+  .whale-feed-fish, .whale-zzz, .whale-sparkle, .whale-ambient { animation: none; }
+}
+
+/* 灰框根源：SDK 基础样式给 [role=button]:active 加整块
+   background-image 灰色渐变，大肥鱼容器是 role=button，
+   一按就整块变灰（不是 tap-highlight，之前几轮查错了）。
+   这里 unlayered + !important 覆盖，并全局关点按高亮。 */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+}
+[data-whale], [data-whale]:active, [data-whale]:focus, [data-whale]:focus-visible {
+  background-color: transparent !important;
+  background-image: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-whale] svg, [data-whale] svg *,
+[data-whale] img {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+/* 原图不可原生拖拽：没有拖拽幽灵、没有图片阴影盒子 */
+[data-whale] img, .whale-float img {
+  -webkit-user-drag: none;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.whale-stage, .whale-stage:active {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+  -webkit-touch-callout: none;
+}
+
+/* ---- Type rhythm: balanced headings, no orphan last lines ---- */
+h1, h2, h3, .display { text-wrap: pretty; }
+p { text-wrap: pretty; }
+.meta { font-size: 13px; line-height: 18px; color: var(--faint); }
+.section-label {
+  font-size: 13px; font-weight: 600; color: var(--dim);
+  padding: 0 4px;
+}
+
+/* 44px tap targets, unlayered so it wins over the SDK base
+   min-height (layered rules lose to unlayered ones). The whale
+   stage keeps its image height; tab buttons are already taller. */
+button, [role="button"], select, summary,
+input:not([type="checkbox"], [type="radio"]) {
+  min-height: 2.75rem;
+}

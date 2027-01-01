@@ -1,0 +1,8 @@
+{
+  "description": "A status dashboard showing what Muse has learned, its memory layers, and recent outcomes, updated over time.",
+  "entry": "client/dist/index.html",
+  "name": "Muse 状态",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "muse-zhuang-tai"
+}

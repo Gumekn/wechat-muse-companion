@@ -1,0 +1,146 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798341137478,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798341137478,
+      "tag": "0002_status_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798342378688,
+      "tag": "0003_add_learning_category",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798342651464,
+      "tag": "0004_add_bot_layers",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798343116812,
+      "tag": "0005_bot_layer_content_and_sync_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798346829785,
+      "tag": "0006_add_last_bot_check_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798347329129,
+      "tag": "0007_activity_feed_and_learning_why_feedback_benefit",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798353859586,
+      "tag": "0008_core_files",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1798356091287,
+      "tag": "0009_add_pet_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1798357238829,
+      "tag": "0010_add_pet_proactive_params",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798376311285,
+      "tag": "0011_pet_dnd_and_quiet_ranges",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798384102237,
+      "tag": "0012_add_manual_judgment_run_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1798385830264,
+      "tag": "0013_learning_plan_and_recommendations",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1798425841795,
+      "tag": "0014_add_proactive_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1798435205577,
+      "tag": "0015_add_recommendation_angle",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1798461266957,
+      "tag": "0016_learning_progress_and_close",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1798463226191,
+      "tag": "0017_unified_learning_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1798467621161,
+      "tag": "0018_add_freq_anchor",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1798521847460,
+      "tag": "0019_multigoal_learning",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1798522664353,
+      "tag": "0020_add_goals_migrated_flag",
+      "breakpoints": true
+    }
+  ]
+}

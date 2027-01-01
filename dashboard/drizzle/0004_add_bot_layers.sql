@@ -1,0 +1,10 @@
+CREATE TABLE bot_layers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sort INTEGER NOT NULL,
+  key TEXT NOT NULL UNIQUE,
+  group_name TEXT NOT NULL,
+  name TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT '',
+  updated_label TEXT NOT NULL DEFAULT '',
+  summary TEXT NOT NULL DEFAULT ''
+);

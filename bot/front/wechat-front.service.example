@@ -1,0 +1,38 @@
+[Unit]
+Description=WeChat bot DeepSeek front desk (ds)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=20
+
+[Service]
+Type=simple
+WorkingDirectory=/home/user/workspace/wechat-bridge/front
+Environment=HOME=/home/user
+Environment=PYTHONPATH=/home/user/workspace/wechat-bridge/.venv/lib/python3.12/site-packages
+Environment=ILINK_DATA_DIR=/home/user/workspace/wechat-bridge/data
+Environment=ILINK_HOOK_STATE_DIR=/home/user/hooks/state
+# Direct TLS from this VM is intercepted (SSL wrong-version); https
+# must egress via the runtime proxy. Credential-free address only --
+# never bake the env proxy URL (it carries credentials) into the unit.
+Environment=https_proxy=http://proxy.internal.example:3128
+Environment=http_proxy=http://proxy.internal.example:3128
+Environment=HTTPS_PROXY=http://proxy.internal.example:3128
+Environment=HTTP_PROXY=http://proxy.internal.example:3128
+ExecStart=/usr/bin/python3 /home/user/workspace/wechat-bridge/front/front.py
+# on-failure, not always: a duplicate front that loses the
+# single-instance lock exits 0 on purpose; restarting it loops into
+# start-limit-hit while the real (orphan) front runs unsupervised.
+# Keeper adopts the orphan; real crashes/kills still restart.
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=10
+KillMode=control-group
+StandardOutput=append:/home/user/workspace/wechat-bridge/front/front.log
+StandardError=append:/home/user/workspace/wechat-bridge/front/front.log
+
+[Install]
+# multi-user, not default: on a normal boot default.target is an alias
+# for graphical/multi-user and default.target.wants may never be pulled;
+# ilink-front-heal.sh reconciles this file into /etc and re-enables.
+WantedBy=multi-user.target
